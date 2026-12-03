@@ -7,12 +7,34 @@ Modern Prototype (After): `Router / softflowd / NFStream` → `GoFlow2` (UDP 205
 ---
 ![Project Preview](assets/uoi_logo.jpg)
 
-Dashboard / Architecture Preview
-Figure 1: Overview of the upgraded SOC monitoring pipeline and Grafana dashboard.
----
-Repository Structure
+# NetFlow Anomaly Detection with Machine Learning & SOC Dashboard Upgrade
+
+> **Undergraduate Thesis**  
+> **Title (EN):** Anomaly Detection in NetFlow Network Traffic Using Machine Learning  
+> **Title (GR):** Εντοπισμός ανώμαλης δικτυακής συμπεριφοράς σε ροές NetFlow με μηχανική μάθηση  
+> **Author:** Marios Grivas  
+> **Supervisor:** Christos Gogos
+
+![SOC Dashboard and Architecture Preview](docs/soc_dashboard_preview.png)
+
+## Overview
+
+This undergraduate thesis project designs and implements an automated anomaly detection mechanism for NetFlow traffic using Machine Learning algorithms—with a primary focus on **false positive reduction**—alongside an upgraded real-time Security Operations Center (SOC) monitoring dashboard.
+
+To evaluate detection performance objectively, the repository also provides an isolated attack simulation testbed that generates both normal baseline traffic and malicious synthetic/live NetFlow workloads (**port scanning**, **DoS/DDoS**, **brute-force**, and **botnet-like traffic**). Detection quality is measured using **Precision**, **Recall**, **False Positive Rate (FPR)**, **F1-Score**, and **PR-AUC**, complemented by Before vs. After system stress benchmarks comparing the legacy `nfcapd + nfdump` setup against the modern `GoFlow2 + ClickHouse + Grafana + ML` pipeline.
+
+## Core Components
+
+- **Legacy Prototype (`legacy_prototype/`):** Baseline monitoring setup (`nfcapd`, `nfdump`, Python HTTP JSON bridge, and Grafana Infinity dashboard).
+- **Modern SOC Stack (`modern_prototype/`):** Real-time pipeline (`GoFlow2` collector, `ClickHouse` columnar OLAP storage with `flows_db.flows` and `flows_db.ml_alerts`, `Grafana` auto-provisioned SOC dashboards, and the real-time ML inference service).
+- **Machine Learning Engine (`ml_engine/`):** Windowed NetFlow feature extraction, unsupervised and supervised anomaly detection models, dedicated false-positive reduction techniques (threshold optimization, temporal sliding-window persistence, ensemble voting, whitelisting), and metric evaluation.
+- **Isolated Simulation Testbed (`testbed/`):** Isolated Docker network (`internal: true`) generating labeled normal baseline traffic and four attack categories (port scanning, DoS/DDoS, brute-force, and botnet-like C2 beaconing).
+- **Benchmarks & Results (`benchmarks/`):** Load tests, system resource monitoring scripts, structured CSV templates, and plotting scripts for thesis figures.
+
+## Repository Structure
+
 ```text
-netflow_soc_upgrade/
+netflow_ml_anomaly_soc/
 ├── README.md
 ├── .gitignore
 ├── .env.example
@@ -34,10 +56,28 @@ netflow_soc_upgrade/
 │       │       └── grafana_dashboards_config.yml
 │       └── dashboards/
 │           └── grafana_soc_overview.json
+├── ml_engine/
+│   ├── requirements.txt
+│   ├── feature_extractor.py
+│   ├── train_models.py
+│   ├── fp_reduction.py
+│   ├── realtime_detector.py
+│   ├── evaluate_models.py
+│   └── saved_models/
+│       └── .gitkeep
+├── testbed/
+│   ├── docker-compose.testbed.yml
+│   ├── normal_traffic_gen.py
+│   ├── synthetic_netflow.py
+│   ├── replay_flows.sh
+│   ├── attack_port_scan.sh
+│   ├── attack_dos.sh
+│   ├── attack_bruteforce.sh
+│   ├── attack_botnet_beacon.py
+│   ├── label_flows.py
+│   └── datasets/
+│       └── .gitkeep
 ├── benchmarks/
-│   ├── generators/
-│   │   ├── replay_flows.sh
-│   │   └── synthetic_netflow.py
 │   ├── load_tests/
 │   │   ├── test_legacy_api.sh
 │   │   └── test_clickhouse.sh
@@ -48,41 +88,8 @@ netflow_soc_upgrade/
 │       ├── benchmark_query_latency.csv
 │       ├── benchmark_system_resources.csv
 │       ├── benchmark_storage_footprint.csv
+│       ├── benchmark_ml_evaluation.csv
 │       └── plot_results.py
 └── docs/
-    ├── soc_dashboard_preview.png
-    ├── architecture_before.png
-    └── architecture_after.png
+    └── .gitkeep
 ```
----
-Getting Started
-1. Environment Setup
-Copy the template environment file and update it with your credentials:
-```bash
-cp .env.example .env
-```
-2. Running the Legacy Prototype (Before)
-Start the `nfcapd` collector and the Python JSON bridge:
-```bash
-./legacy_prototype/start_collector.sh
-python3 legacy_prototype/flow_bridge.py
-```
-3. Running the Modern Prototype (After)
-Launch `ClickHouse`, `GoFlow2`, and `Grafana` via Docker Compose:
-```bash
-cd modern_prototype
-docker compose up -d
-```
-Initialize the ClickHouse schema using `modern_prototype/clickhouse/clickhouse_init.sql`, then access Grafana at `http://localhost:3000`.
----
-Before vs. After Stress Testing
-The `benchmarks/` directory automates reproducible performance comparisons between `legacy_prototype` and `modern_prototype` across four core dimensions:
-Ingestion Rate & UDP Drops: `benchmarks/results/benchmark_ingestion_metrics.csv`
-Query Latency (p50 / p95 / p99): `benchmarks/results/benchmark_query_latency.csv`
-System Resource Overhead (CPU, RAM, Disk I/O): `benchmarks/results/benchmark_system_resources.csv`
-Storage Footprint & Compression: `benchmarks/results/benchmark_storage_footprint.csv`
-Run `benchmarks/results/plot_results.py` after collecting your test runs to generate the comparison charts.
----
-Credits
-Author: Marios Grivas
-Thesis Supervisor: Christos Gogos
