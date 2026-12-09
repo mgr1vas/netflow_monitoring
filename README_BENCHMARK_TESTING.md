@@ -1,7 +1,3 @@
-> **Lab Safety Notice**
->
-> Only execute scans, traffic replays, and load tests against `127.0.0.1`, the isolated lab VMs, or dedicated Docker networks with explicit authorization from the thesis supervisor or the university network administrator. Running active scans or packet floods across live campus subnets can trigger institutional firewalls and IDS/IPS systems.
-
 ## 1. Installation & Isolated Environment Setup
 
 Keep third-party tools outside the `netflow_soc_upgrade/` repository (for example, under `/opt/pentest_tools/`) to avoid nested `.git` directories and bloated commits.
