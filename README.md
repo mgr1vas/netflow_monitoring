@@ -1,10 +1,11 @@
 > **Academic Thesis Notice**  
-> This repository contains the implementation and benchmarking suite of an undergraduate thesis by **Marios Grivas**, conducted under the supervision of **Christos Gogos** at University of Ioannina, dept Informatics & Telecommunications..
-Project Overview
-This thesis focuses on upgrading a university network flow monitoring pipeline from a file-based prototype to a real-time, database-backed Security Operations Center (SOC) architecture, followed by a comprehensive Before vs. After stress test.
-Legacy Prototype (Before): `Router / softflowd` → `nfcapd` (UDP 9995, 5-min rotation) → `nfdump` + Python HTTP JSON bridge (`flow_bridge.py`) → `Grafana` (Infinity Plugin).
-Modern Prototype (After): `Router / softflowd / NFStream` → `GoFlow2` (UDP 2055 / 6343) → `ClickHouse` (`flows_db.flows`, columnar OLAP storage) → `Grafana` (ClickHouse Data Source & SOC Dashboards).
----
+> This repository contains the implementation, attack simulation testbed, and evaluation suite for the undergraduate thesis **"Detecting Anomalous Network Behavior in NetFlow Streams Using Machine Learning"** (*«Εντοπισμός ανώμαλης δικτυακής συμπεριφοράς σε ροές NetFlow με μηχανική μάθηση»*) by **Marios Grivas**, conducted under the supervision of **Christos Gogos** at the Department of Informatics and Telecommunications, University of Ioannina.
+
+## Project Overview
+
+This thesis focuses on the design and development of an automated anomaly detection mechanism for NetFlow traffic using Machine Learning algorithms—with a primary emphasis on **reducing false positives**—alongside the upgrade of the supervisory monitoring dashboard.
+
+In parallel, the project establishes a controlled attack simulation environment (**testbed**) that generates both normal baseline and malicious synthetic NetFlow traffic, including **port scanning**, **DoS/DDoS**, **brute-force**, and **botnet-like traffic**. Detection accuracy is evaluated objectively using measurable metrics (**Precision**, **Recall**, and **False Positive Rate**), complemented by system monitoring and stress-testing benchmarks.
 ![Project Preview](assets/uoi_logo.jpg)
 
 # NetFlow Anomaly Detection with Machine Learning & SOC Dashboard Upgrade
