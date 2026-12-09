@@ -244,7 +244,16 @@ FORMAT CSVWithNames"
 
 ---
 
-## 6. Standard Before vs. After Test Run Order
+### 6. Botnet Simulation: Tool Selection Rationale
+
+Off-the-shelf Command-and-Control (C2) frameworks such as **BYOB (Build Your Own Botnet)** (`malwaredllc/byob`) were evaluated during the testbed design phase and excluded from active deployment in favor of a custom Python C2 simulator (`attack_botnet_beacon.py`) for four technical reasons:
+
+- **Layer 3/4 NetFlow Visibility:** NetFlow records only flow-level metadata (IP addresses, ports, packet/byte counts, TCP flags, and timing) without inspecting encrypted payloads. Post-exploitation features provided by full RAT frameworks (such as keyloggers or persistence modules) produce no distinct telemetry beyond the underlying transport session.
+- **Traffic Signature Accuracy:** Default BYOB agents establish persistent, long-lived reverse TCP shells that resemble legitimate SSH or VPN tunnels at the flow level. A custom simulator directly reproduces periodic low-jitter C2 heartbeats and slow lateral reconnaissance—the specific temporal signatures targeted by features such as `std_inter_arrival_time`.
+- **Reproducibility & Ground-Truth Labeling:** Objective ML evaluation (`Precision`, `Recall`, `FPR`) requires deterministic runs with configurable beacon intervals, controlled jitter, and automated start/end timestamps logged to `datasets/attack_log.csv`.
+- **Lab Safety & Isolation:** Pure socket-based traffic simulation replicates authentic botnet flow behavior inside the `isolated_lab` bridge without introducing live malware or anti-VM payload builders onto institutional infrastructure.
+
+## 7. Standard Before vs. After Test Run Order
 
 1. **Reset state:** Clear `/var/log/netflow/*` (legacy) or run `TRUNCATE TABLE flows_db.flows` (modern), then execute `nstat -z UdpInDatagrams UdpInErrors UdpRcvbufErrors` to zero the delta counters.
 2. **Start monitoring:** Launch `benchmarks/monitoring/collect_metrics.sh` (`pidstat`, `docker stats`, and `iostat`) in the background.
