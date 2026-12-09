@@ -1,4 +1,6 @@
-# --- For script attack_dos.sh ---
+# Cheetsheat/Notes for scripts
+---
+## --- For script attack_dos.sh ---
 chmod +x testbed/attack_dos.sh
 
 ## Single 30s TCP SYN flood at 1,000 pkt/s against the isolated lab target
