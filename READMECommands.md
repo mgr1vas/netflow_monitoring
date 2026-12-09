@@ -56,7 +56,7 @@ sudo timeout 30s hping3 -A -p 80 -i u1000 --quiet <IP_ADDRESS>
 ## 7. Fast SYN Port Scan (ports 1 to 1000)
 sudo hping3 --scan 1-1000 -S <IP_ADDRESS>
 
-## Explained Parameters Hping3/nfcapd:
+## Explained Parameters Hping3/nfcapd/wrk/hydra:
 ## Hping3:
 | Flag | Description |
 | :--- | :--- |
@@ -105,3 +105,14 @@ nfreplay -r ./flows_data/nfcapd.<TIMESTAMP> -H 127.0.0.1 -p 2055
 | `-z` | Compress stored flow files |
 | `-E` | Print incoming flow records to stdout (foreground debugging) |
 | `-x <cmd>` | Execute command at the end of every rotation interval |
+
+## Hydra - Brute Forcing:
+| Flag | Description |
+| :--- | :--- |
+| `-l <user>` / `-L <file>` | Single username or path to username wordlist |
+| `-p <pass>` / `-P <file>` | Single password or path to password wordlist |
+| `-t <tasks>` | Number of parallel login connections/threads (default `16`) |
+| `-s <port>` | Target port (if non-default) |
+| `-f` / `-F` | Exit after first valid credential pair is found |
+| `-w <sec>` | Wait time/timeout for responses in seconds |
+| `-V` / `-vV` | Print each login attempt as it executes |
