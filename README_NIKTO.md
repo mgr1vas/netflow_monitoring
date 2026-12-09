@@ -1,9 +1,5 @@
 # Nikto Cheatsheet & Lab Reference
 
-> **Lab Safety Notice**
->
-> Only run `nikto` against web services you own or have explicit authorization to test (such as `127.0.0.1` or the isolated university lab VM). Avoid Denial of Service checks (`-Tuning x6`) on shared or production servers.
-
 ## Overview & NetFlow SOC Context
 
 **Nikto** is an open-source **Layer 7 (Application Layer)** web server scanner. It checks HTTP/HTTPS endpoints for outdated server software, dangerous default files, misconfigured security headers, exposed directories, and common web vulnerabilities.
