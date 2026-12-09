@@ -1,9 +1,5 @@
 # Nmap Cheatsheet & Lab Reference
 
-> **Lab Safety Notice**
->
-> Only run `nmap` against `127.0.0.1`, the isolated lab VMs, or dedicated Docker networks with explicit authorization from the supervisor or university network administrator. Running scans across live campus subnets can trigger institutional firewalls and IDS/IPS systems.
-
 ## Overview & NetFlow SOC Context
 
 **Nmap** (Network Mapper) operates at **Layers 3 & 4** (Network and Transport layers) to discover hosts, map open TCP/UDP ports, fingerprint operating systems, and identify running services.
