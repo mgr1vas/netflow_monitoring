@@ -1,3 +1,0 @@
-# TODO: Configure automatic dashboard provisioning for Grafana
-apiVersion: 1
-providers: []
