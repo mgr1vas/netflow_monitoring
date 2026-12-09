@@ -15,8 +15,6 @@ Modern Prototype (After): `Router / softflowd / NFStream` → `GoFlow2` (UDP 205
 > **Author:** Marios Grivas  
 > **Supervisor:** Christos Gogos
 
-![SOC Dashboard and Architecture Preview](docs/soc_dashboard_preview.png)
-
 ## Overview
 
 This undergraduate thesis project designs and implements an automated anomaly detection mechanism for NetFlow traffic using Machine Learning algorithms—with a primary focus on **false positive reduction**—alongside an upgraded real-time Security Operations Center (SOC) monitoring dashboard.
