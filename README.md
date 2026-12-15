@@ -11,7 +11,7 @@
 
 ## Project Overview
 
-This repository contains the implementation, attack simulation testbed, and evaluation suite for an undergraduate thesis focused on designing and developing an automated anomaly detection mechanism for NetFlow traffic using Machine Learning algorithms—with a primary emphasis on **reducing false positives**—alongside the upgrade of the supervisory monitoring dashboard.
+This repository contains the implementation, attack simulation testbed, and evaluation suite for an undergraduate thesis focused on designing and developing an automated anomaly detection mechanism for NetFlow traffic using Machine Learning algorithms with a primary emphasis on **reducing false positives**, alongside the upgrade of the supervisory monitoring dashboard.
 
 In parallel, the project establishes a controlled, isolated attack simulation environment (**testbed**) capable of generating both normal baseline traffic and malicious synthetic/live NetFlow workloads:
 
