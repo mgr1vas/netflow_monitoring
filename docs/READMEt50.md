@@ -1,4 +1,4 @@
-# t50 — Multi-Protocol Network Stress & Packet Generator
+# t50 | Multi-Protocol Network Stress & Packet Generator
 
 ## Overview
 `t50` is a command-line network stress testing and packet generation tool capable of crafting and sending packets across multiple protocols (including TCP, UDP, and ICMP) to evaluate network stack behavior, firewall/IDS load handling, and high-rate traffic patterns.
