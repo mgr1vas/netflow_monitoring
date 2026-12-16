@@ -35,7 +35,7 @@
 - `pkill nfcapd`
 - `nfdump -R /home/osboxes/Desktop/thesis/testbed/captures/nf_5min`
 - `nfdump -R /home/osboxes/Desktop/thesis/testbed/captures/nf_5min -o csv > /home/osboxes/Desktop/thesis/nf_5min_raw.csv`
-- Added Sanitized Version of nt_5min_raw.csv at -> netflow_monitoring/docs/nf_5min_sample_sanitized.csv
+- Added Sanitized Version of nt_5min_raw.csv at -> netflow_monitoring/docs/nf_5min_sample_sanitized.csv (See Below)
 ---
 ![5-minute NetFlow capture output](assets/nfcapd_capture.png)
 
