@@ -2,12 +2,12 @@
 
 ## Phase 1: Repository & VirtualBox Lab Setup
 
-- [x] **2026-12-09** — Set up VirtualBox Host-Only network (`vboxnet0`) and provision 3 lightweight Alpine Linux VMs plus 1 Metasploitable 2 target VM.
-- [x] **2026-12-10** — Configure basic VM networking, verify connectivity across the virtual lab nodes, and align repository documentation (`README.md`, `steps_bash.txt`, tool guides) with thesis scope.
-- [x] **2026-12-15** — Organize the local workspace under `/home/osboxes/Desktop/thesis/` (`assets/`, `testbed/datasets/`, `testbed/captures/`, `ml_engine/saved_models/`, `benchmarks/results/`).
-- [x] **2026-12-15** — Install `softflowd` and `nfdump` (`nfcapd`, `nfdump`), verify active network interface naming (`ip -br addr`), and configure `nfcapd -w <dir> -t 60 -p 9995 -D`.
-- [x] **2026-12-15** — Run a 5-minute (`300`s) baseline normal traffic capture via `softflowd` into `/home/osboxes/Desktop/thesis/testbed/captures/nf_5min` and export records to `/home/osboxes/Desktop/thesis/benchmarks/results/nf_5min_raw.csv`.
-- [X] **2026-12-16** — Write and commit dedicated tool reference READMEs on GitHub (`READMEhping3.md`, plus additional flooding/stress, IDS/NSM, and telemetry reference docs) and link them in `docs/`.
+- [x] **09-12-2026** — Set up VirtualBox Host-Only network (`vboxnet0`) and provision 3 lightweight Alpine Linux VMs plus 1 Metasploitable 2 target VM.
+- [x] **10-12-2026** — Configure basic VM networking, verify connectivity across the virtual lab nodes, and align repository documentation (`README.md`, `steps_bash.txt`, tool guides) with thesis scope.
+- [x] **15-12-2026** — Organize the local workspace under `/home/osboxes/Desktop/thesis/` (`assets/`, `testbed/datasets/`, `testbed/captures/`, `ml_engine/saved_models/`, `benchmarks/results/`).
+- [x] **15-12-2026** — Install `softflowd` and `nfdump` (`nfcapd`, `nfdump`), verify active network interface naming (`ip -br addr`), and configure `nfcapd -w <dir> -t 60 -p 9995 -D`.
+- [x] **15-12-2026** — Run a 5-minute (`300`s) baseline normal traffic capture via `softflowd` into `/home/osboxes/Desktop/thesis/testbed/captures/nf_5min` and export records to `/home/osboxes/Desktop/thesis/benchmarks/results/nf_5min_raw.csv`.
+- [X] **16-12-2026** — Write and commit dedicated tool reference READMEs on GitHub (`READMEhping3.md`, plus additional flooding/stress, IDS/NSM, and telemetry reference docs) and link them in `docs/`.
 ---
 
 ## Trial and Error
