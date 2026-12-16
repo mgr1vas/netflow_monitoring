@@ -34,6 +34,6 @@ sudo timeout 300 softflowd -i <IFACE> -n 127.0.0.1:9995 -v 9 -t maxlife=30
 sleep 5
 pkill nfcapd
 nfdump -R /home/osboxes/Desktop/thesis/testbed/captures/nf_5min
-nfdump -R /home/osboxes/Desktop/thesis/testbed/captures/nf_5min -o csv > /home/osboxes/Deskt
+nfdump -R /home/osboxes/Desktop/thesis/testbed/captures/nf_5min -o csv > /home/osboxes/Desktop/thesis/nf_5min_raw.csv
 
 *Being updated Regularly\**
