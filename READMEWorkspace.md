@@ -21,19 +21,19 @@
 ## NetFlow Capture Commands
 
 ## 1. Check active network interface name (e.g., enp0s3 / enp0s8)
-ip -br addr
+`ip -br addr`
 
 ## 2. Start nfcapd collector daemon (60s file rotation on UDP port 9995)
-mkdir -p /home/osboxes/Desktop/thesis/testbed/captures/nf_5min
-nfcapd -w /home/osboxes/Desktop/thesis/testbed/captures/nf_5min -t 60 -p 9995 -D
+- `mkdir -p /home/osboxes/Desktop/thesis/testbed/captures/nf_5min`
+- `nfcapd -w /home/osboxes/Desktop/thesis/testbed/captures/nf_5min -t 60 -p 9995 -D`
 
 ## 3. Export NetFlow v9 packets from the interface for 5 minutes (300s)
-sudo timeout 300 softflowd -i <IFACE> -n 127.0.0.1:9995 -v 9 -t maxlife=30
+`sudo timeout 300 softflowd -i <IFACE> -n 127.0.0.1:9995 -v 9 -t maxlife=30`
 
 ## 4. Flush, stop nfcapd, inspect flows, and export to CSV
-sleep 5
-pkill nfcapd
-nfdump -R /home/osboxes/Desktop/thesis/testbed/captures/nf_5min
-nfdump -R /home/osboxes/Desktop/thesis/testbed/captures/nf_5min -o csv > /home/osboxes/Desktop/thesis/nf_5min_raw.csv
+- `sleep 5`
+- `pkill nfcapd`
+- `nfdump -R /home/osboxes/Desktop/thesis/testbed/captures/nf_5min`
+- `nfdump -R /home/osboxes/Desktop/thesis/testbed/captures/nf_5min -o csv > /home/osboxes/Desktop/thesis/nf_5min_raw.csv`
 
 *Being updated Regularly\**
