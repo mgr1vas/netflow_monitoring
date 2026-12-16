@@ -1,4 +1,4 @@
-# Project Roadmap & Checklist
+<img width="929" height="700" alt="εικόνα" src="https://github.com/user-attachments/assets/739ebe31-2f61-4bf2-a1d0-4791276f3076" /># Project Roadmap & Checklist
 
 ## Phase 1: Repository & VirtualBox Lab Setup
 
@@ -35,5 +35,7 @@
 - `pkill nfcapd`
 - `nfdump -R /home/osboxes/Desktop/thesis/testbed/captures/nf_5min`
 - `nfdump -R /home/osboxes/Desktop/thesis/testbed/captures/nf_5min -o csv > /home/osboxes/Desktop/thesis/nf_5min_raw.csv`
+- Added Sanitized Version of nt_5min_raw.csv at -> netflow_monitoring/docs/nf_5min_sample_sanitized.csv
+![5-minute NetFlow capture output](screenshots/nfcapd_capture.png)
 
 *Being updated Regularly\**
