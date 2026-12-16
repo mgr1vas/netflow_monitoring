@@ -1,4 +1,4 @@
-# SlowHTTPTest — Application-Layer Slow HTTP Testing Tool
+# SlowHTTPTest | Application-Layer Slow HTTP Testing Tool
 
 ## Overview
 `SlowHTTPTest` is a command-line HTTP testing utility that simulates slow application-layer client behavior—such as slow request headers (`Slowloris`), slow request bodies (`Slow POST`), and slow response reading (`Slow Read`)—to evaluate how web servers and proxies handle prolonged connections under constrained concurrency.
