@@ -7,8 +7,7 @@
 - [x] **2026-12-15** — Organize the local workspace under `/home/osboxes/Desktop/thesis/` (`assets/`, `testbed/datasets/`, `testbed/captures/`, `ml_engine/saved_models/`, `benchmarks/results/`).
 - [x] **2026-12-15** — Install `softflowd` and `nfdump` (`nfcapd`, `nfdump`), verify active network interface naming (`ip -br addr`), and configure `nfcapd -w <dir> -t 60 -p 9995 -D`.
 - [x] **2026-12-15** — Run a 5-minute (`300`s) baseline normal traffic capture via `softflowd` into `/home/osboxes/Desktop/thesis/testbed/captures/nf_5min` and export records to `/home/osboxes/Desktop/thesis/benchmarks/results/nf_5min_raw.csv`.
-- [ ] **2026-12-17** — Finalize static IP assignments on the Host-Only subnet (`vboxnet0`), enable Promiscuous Mode where needed for packet/flow tapping, and verify end-to-end `ping`/SSH reachability between host and VMs.
-
+- [X] **2026-12-16** — Write and commit dedicated tool reference READMEs on GitHub (`READMEhping3.md`, plus additional flooding/stress, IDS/NSM, and telemetry reference docs) and link them in `docs/`.
 ---
 
 ## Trial and Error
