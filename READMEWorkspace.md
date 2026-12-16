@@ -1,4 +1,4 @@
-<img width="929" height="700" alt="εικόνα" src="https://github.com/user-attachments/assets/739ebe31-2f61-4bf2-a1d0-4791276f3076" /># Project Roadmap & Checklist
+# Project Roadmap & Checklist
 
 ## Phase 1: Repository & VirtualBox Lab Setup
 
