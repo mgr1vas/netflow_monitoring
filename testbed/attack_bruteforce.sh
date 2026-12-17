@@ -1,3 +1,2 @@
 #!/usr/bin/env bash
-# TODO: Run isolated SSH / HTTP brute-force login simulation against dummy testbed target
-set -euo pipefail
+# TODO: Will use Hydra tool for brute-forcing
