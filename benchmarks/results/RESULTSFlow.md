@@ -1,4 +1,4 @@
-# Network Flow Collection and TCP SYN Traffic Experiments
+# Network Flow Collection and TCP SYN Traffic Pentesting
 
 ## Overview
 This experiment is part of a thesis project focused on network-flow monitoring, traffic visualization and anomaly analysis. The objective is to collect and compare normal and controlled TCP SYN traffic from a virtual machine using the nfdump toolset and the custom Flow Observatory dashboard.
