@@ -35,13 +35,13 @@ Three experimental scenarios were conducted: baseline traffic, TCP SYN test traf
 
 - TCP_SYN Flow
 
-  ![TCP_SYN Flow](../../assets/hping3_tcp_syn_flow.png)
+  ![TCP_SYN Flow](../../assets/tcp_syn_dashboard.png)
 
   ---
 
 - Multiple TCP_SYN Flow
 
-  ![Multiple TCP_SYN Flow](../../assets/hping3_multiple_flow.png)
+  ![Multiple TCP_SYN Flow](../../assets/multiple_tcp_syn_dashboard.png)
 
 The planned periodic test configuration uses 10-second test windows starting every 30 seconds, with 2 seconds between windows. This corresponds to ten windows over a five-minute capture if the schedule is followed exactly. Actual timing, packet rates, and the number and concurrency of streams in E03 should be recorded from the traffic-generation script or experiment logs rather than inferred from the dataset names.
 
