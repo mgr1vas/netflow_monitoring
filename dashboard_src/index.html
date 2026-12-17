@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flow Observatory | Network Analytics</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="shell">
+        <!-- Sidebar navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo">◈</div>
+                <div>
+                    <strong>Flow Observatory</strong><small>NETWORK ANALYTICS</small>
+                </div>
+            </div>
+
+            <div class="nav-label">WORKSPACE</div>
+            <nav id="nav">
+                <button data-page="overview"><span>▦</span> Overview</button>
+                <button data-page="explorer"><span>≡</span> Flow explorer</button>
+                <button data-page="compare"><span>⇄</span> Compare datasets</button>
+                <button data-page="datasets"><span>▤</span> Data sources <b id="count"></b></button>
+            </nav>
+
+            <div class="side-bottom">
+                <div class="local-dot"></div>
+                <div>Local workspace<small>Data stays in this browser</small></div>
+            </div>
+        </aside>
+
+        <!-- Main workspace -->
+        <main>
+            <header class="topbar">
+                <div class="breadcrumb">Workspace <span>/</span> <strong id="crumb">Overview</strong></div>
+                <div class="top-actions">
+                    <span class="tag" id="mode">DEMO DATA</span>
+                    <button class="primary" id="uploadTop">＋ Upload CSV</button>
+                </div>
+            </header>
+
+            <!-- The selected dashboard page is rendered here. -->
+            <div class="content" id="content"></div>
+
+            <footer>FLOW OBSERVATORY <span>·</span> Thesis research workspace <span>·</span> CSV-based analysis</footer>
+        </main>
+    </div>
+
+    <!-- Shared file picker and notifications -->
+    <input id="fileInput" type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values" multiple hidden>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Classic scripts intentionally support opening index.html directly. -->
+    <script src="js/config.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/pages.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
