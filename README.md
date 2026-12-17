@@ -31,6 +31,7 @@ Detection performance is evaluated objectively using measurable classification m
 
 ## Repository Structure (Being Updated Regularly)
 
+```
 netflow_monitoring/
 ├── assets/                       # Logos, diagrams, and visual assets
 ├── benchmarks/                   # Monitoring scripts, CSV results, and plotting utilities
@@ -46,3 +47,4 @@ netflow_monitoring/
 ├── README_BENCHMARK_TESTING.md   # Stress testing and NetFlow benchmarking guide
 ├── READMEnfdump.md               # nfdump and nfcapd NetFlow toolkit reference
 └── READMENfstream.md             # nfstream Python traffic analysis reference
+```
