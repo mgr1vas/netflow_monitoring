@@ -8,8 +8,8 @@ Three experimental scenarios were conducted: baseline traffic, TCP SYN test traf
 ## Experimental Environment
 | Parameter | Configuration |
 | --- | --- |
-| Target | Linux virtual machine |
-| Target IP address | `192.168.2.5` |
+| Target | Linux Virtual Machine |
+| Target IP address | `192.168.X.X` |
 | Network interface | `enp0s3` |
 | Capture duration | 300 seconds per run (configured) |
 | Flow collector | `nfpcapd` 1.7.6 |
@@ -17,37 +17,39 @@ Three experimental scenarios were conducted: baseline traffic, TCP SYN test traf
 | Available NetFlow collector | `nfcapd` 1.7.6 |
 | Test traffic generator | `hping3` |
 | Capture script | `capture.sh` |
-| Data directory | `/home/osboxes/Desktop/thesis` |
+| Data directory | `/home/user/Desktop/thesis` Ubuntu Machine |
 | Output format | Native flow records and CSV |
 | Visualization | Flow Observatory (HTML, CSS, JavaScript) |
 
-## Experimental Scenarios
+## Experimental Scenarios | Kali Linux Virtual Machine
 | ID | Scenario | Description |
 | --- | --- | --- |
 | E01 | Baseline | Ordinary network activity without deliberately generated TCP SYN test traffic. |
 | E02 | TCP SYN | Normal traffic combined with controlled TCP SYN test traffic directed at the target VM. |
 | E03 | Multiple TCP SYN | Normal traffic combined with multiple TCP SYN test activities, intended to examine a more complex traffic pattern than E02. |
-
 - Baseline Flow
-  ![Baseline Flow](assets/baseline_flow.png)
+
+  ![Baseline Flow](../../assets/baseline_flow.png)
 
   ---
 
 - TCP_SYN Flow
-  ![TCP_SYN Flow](assets/hping3_tcp_syn_flow.png)
 
----
+  ![TCP_SYN Flow](../../assets/hping3_tcp_syn_flow.png)
+
+  ---
 
 - Multiple TCP_SYN Flow
-  ![Baseline Flow](assets/hping3_multiple_flow.png)
 
-The planned periodic test configuration uses 10-second test windows starting every 30 seconds, with 20 seconds between windows. This corresponds to ten windows over a five-minute capture if the schedule is followed exactly. Actual timing, packet rates, and the number and concurrency of streams in E03 should be recorded from the traffic-generation script or experiment logs rather than inferred from the dataset names.
+  ![Multiple TCP_SYN Flow](../../assets/hping3_multiple_flow.png)
+
+The planned periodic test configuration uses 10-second test windows starting every 30 seconds, with 2 seconds between windows. This corresponds to ten windows over a five-minute capture if the schedule is followed exactly. Actual timing, packet rates, and the number and concurrency of streams in E03 should be recorded from the traffic-generation script or experiment logs rather than inferred from the dataset names.
 
 ## Data Collection Procedure
 The capture script monitors traffic involving the target IPv4 address, stores native flow records, and exports them to CSV. Run each scenario independently:
 
 ```bash
-cd /home/osboxes/Desktop/thesis
+cd /home/user/Desktop/thesis
 ./capture.sh baseline 300
 ./capture.sh tcp_syn 300
 ./capture.sh multiple_tcp_syn 300
