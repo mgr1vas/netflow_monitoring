@@ -10,7 +10,7 @@ mkdir -p "$DIR/machine1" "$DIR/machine2" "$RESULTS"
 echo "Starting central collector..."
 
 timeout 1980 nfcapd \
-    -b 10.10.10.1 \
+    -b <IP_ADDRESS>\
     -p 9995 \
     -t 60 \
     -n "machine1,<IP_ADDRESS>,$DIR/machine1" \
